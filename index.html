@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тестовый счётчик</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <!-- Заголовок -->
+    <h1>Счётчик посещений</h1>
+    
+    <!-- Место, куда мы вставим число (изначально пусто) -->
+    <p>Эту страницу посетили: <strong id="counter">...</strong> раз(а).</p>
+    
+    <!-- Кнопка для обновления счётчика вручную -->
+    <button onclick="updateCounter()">Обновить цифру</button>
+
+    <!-- Сам скрипт, который работает со страницей -->
+    <script>
+        // Функция для запроса числа посещений с сервера
+        function updateCounter() {
+            fetch('/count')  // Идём на адрес /count на нашем же сайте
+                .then(response => response.text())  // Получаем ответ (число)
+                .then(count => {
+                    // Вставляем это число в тег с id="counter"
+                    document.getElementById('counter').innerText = count;
+                });
+        }
+
+        // Когда страница только загрузилась, вызываем функцию автоматически
+        window.onload = updateCounter;
+    </script>
+</body>
+</html>
